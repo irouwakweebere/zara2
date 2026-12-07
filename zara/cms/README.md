@@ -1,0 +1,35 @@
+# Skindrug Gist Admin CMS
+
+Standalone private Next.js CMS workspace. It shares the production Supabase project with the public storefront and is intended to deploy separately, for example at `admin.yourdomain.com`.
+
+## Local preview
+
+```bash
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open `http://localhost:3006`.
+
+## Required setup
+
+1. Fill `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from the Skindrug Gist Supabase project. The service-role key is server-only: never prefix it with `NEXT_PUBLIC_`, commit it, paste it in chat, or expose it in the browser.
+2. Set `CMS_ADMIN_EMAIL` to the admin mailbox, `CMS_ADMIN_PASSWORD` to a unique 12+ character password, and `CMS_SESSION_SECRET` to a random 32+ character secret.
+3. In EmailJS Account > Security, enable a private key. Add it as `EMAILJS_PRIVATE_KEY` in the CMS host's server environment. Do not share the private key in chat.
+4. Configure the shared EmailJS template `template_xcteawy`: **To Email** `{{to_email}}`, **Subject** `{{subject}}`, **Reply-To** `{{reply_to}}`; include `{{submission_type}}`, `{{name}}`, `{{email}}`, `{{goal}}`, `{{concerns}}`, and `{{message}}` in its body. Public intake routes set the recipient to the brand mailbox server-side; only authenticated CMS routes can send a reply to a client/vendor address.
+5. Add the CMS production hostname to the hosting provider, point the `admin` DNS record to it, and add that exact origin to the EmailJS allowed-domain list.
+
+The workspace supports live consultation inbox and in-CMS replies, vendor approval/rejection, individual product moderation, and private assessment records with time-limited signed photo links. Vendors are only able to manage products after their application is approved; listings remain unpublished until product approval.
+
+## Vercel deployment
+
+1. Before deploying, apply the migrations in `../supabase/migrations/` to the same Supabase project, in order: the initial schema, then `20261205153912_cms_inbox_and_skin_assessments.sql`. Verify the target project before applying them.
+2. Import the repository into Vercel and set **Root Directory** to `zara/cms` (or `cms` if `zara` is the repository root).
+3. In **Project Settings → Environment Variables**, add these for **Production**:
+   - `SUPABASE_URL` — the project URL from Supabase project settings.
+   - `SUPABASE_SERVICE_ROLE_KEY` — the server-only service-role/secret key for that same project.
+   - `CMS_ADMIN_EMAIL`, `CMS_ADMIN_PASSWORD` (12+ characters), and `CMS_SESSION_SECRET` (32+ random characters).
+   - `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, and `EMAILJS_PRIVATE_KEY` if CMS email replies are needed.
+4. Keep `SUPABASE_SERVICE_ROLE_KEY` and `EMAILJS_PRIVATE_KEY` server-only: do not name them `NEXT_PUBLIC_*`. Do not put secret values in Git or chat.
+5. Deploy, then sign in and confirm the inbox, vendors, products, and assessments load. A migration-required message means the shared Supabase schema/migrations need to be applied; a setup-required message means the Supabase URL or server key is missing or invalid.

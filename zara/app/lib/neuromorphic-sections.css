@@ -1,0 +1,107 @@
+/* Soft neuromorphic surfaces for Services and Learn: light/dark shadows stay in the brand palette. */
+.service-showcase-card,
+.service-showcase-card.is-featured,
+.service-showcase-card.is-compact {
+  border: 1px solid rgb(255 255 255 / 42%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 100%), rgb(255 255 255 / 92%));
+  box-shadow:
+    16px 16px 38px rgb(74 33 24 / 22%),
+    -10px -10px 30px rgb(255 255 255 / 14%),
+    inset 1px 1px 0 rgb(255 255 255 / 96%),
+    inset -1px -1px 0 rgb(74 33 24 / 5%);
+}
+.service-showcase-card.is-featured { border-radius: 28px; }
+.service-showcase-card.is-featured::before { width: 6px; opacity: .9; }
+.service-showcase-card.is-compact {
+  border-radius: 24px;
+  opacity: .64;
+  transition: opacity .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.service-showcase-card.is-compact::before { height: 2px; opacity: .52; }
+.service-showcase-card.is-compact:hover {
+  opacity: .78;
+  border-color: rgb(183 65 14 / 32%);
+  background: linear-gradient(145deg, #FFFFFF, rgb(255 255 255 / 95%));
+  box-shadow:
+    7px 7px 17px rgb(74 33 24 / 13%),
+    -6px -6px 16px rgb(255 255 255 / 86%),
+    inset 2px 2px 6px rgb(74 33 24 / 5%),
+    inset -2px -2px 6px rgb(255 255 255 / 94%);
+}
+.service-showcase-card.is-compact:active {
+  box-shadow: inset 5px 5px 12px rgb(74 33 24 / 10%), inset -5px -5px 12px rgb(255 255 255 / 98%);
+}
+.service-showcase-card.is-compact:focus-visible { opacity: .94; outline-offset: 5px; }
+
+.discover-learn-card {
+  border-color: rgb(255 255 255 / 54%);
+  background: linear-gradient(145deg, #FFFFFF, rgb(255 255 255 / 96%));
+  box-shadow:
+    18px 18px 42px rgb(74 33 24 / 20%),
+    -10px -10px 30px rgb(255 255 255 / 15%),
+    inset 1px 1px 0 rgb(255 255 255 / 100%),
+    inset -1px -1px 0 rgb(74 33 24 / 4%);
+}
+.discover-note-row {
+  border-color: rgb(74 33 24 / 7%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 99%), rgb(255 255 255 / 93%));
+  box-shadow:
+    5px 5px 12px rgb(74 33 24 / 8%),
+    -4px -4px 11px rgb(255 255 255 / 95%),
+    inset 1px 1px 0 rgb(255 255 255 / 96%);
+}
+.discover-note-row::before {
+  top: 17px;
+  bottom: auto;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 2px 2px 4px rgb(74 33 24 / 17%), -2px -2px 4px rgb(255 255 255 / 95%);
+}
+.discover-learn-link {
+  border-color: rgb(183 65 14 / 14%);
+  background: linear-gradient(145deg, #C34A17, var(--color-rust));
+  box-shadow:
+    5px 5px 12px rgb(74 33 24 / 15%),
+    -4px -4px 10px rgb(255 255 255 / 77%),
+    inset 1px 1px 0 rgb(255 255 255 / 29%);
+}
+.discover-learn-link:hover {
+  border-color: rgb(74 33 24 / 24%);
+  background: var(--color-brown);
+  box-shadow: inset 4px 4px 9px rgb(0 0 0 / 12%), inset -3px -3px 8px rgb(255 255 255 / 12%);
+}
+.discover-shop-card {
+  border-color: rgb(255 255 255 / 20%);
+  background: rgb(255 255 255 / 12%);
+  box-shadow:
+    16px 16px 36px rgb(74 33 24 / 20%),
+    -9px -9px 26px rgb(255 255 255 / 10%),
+    inset 1px 1px 0 rgb(255 255 255 / 18%);
+}
+.discover-shop-heading .eyebrow,
+.discover-shop-heading h2 { color: var(--color-white); }
+.discover-shop-heading h2 em { color: rgb(255 255 255 / 86%); }
+.discover-shop-heading > div > p:last-child { color: rgb(255 255 255 / 84%); }
+.discover-shop-heading > .text-link {
+  border-color: rgb(255 255 255 / 46%);
+  background: rgb(255 255 255 / 13%);
+  box-shadow: 5px 5px 12px rgb(74 33 24 / 14%), -4px -4px 10px rgb(255 255 255 / 9%), inset 1px 1px 0 rgb(255 255 255 / 17%);
+  color: var(--color-white);
+}
+.discover-shop-heading > .text-link:hover {
+  border-color: rgb(255 255 255 / 72%);
+  background: rgb(255 255 255 / 20%);
+  color: var(--color-white);
+}
+.discover-product-card {
+  border-color: rgb(255 255 255 / 48%);
+  box-shadow: 7px 7px 18px rgb(74 33 24 / 14%), -5px -5px 14px rgb(255 255 255 / 74%), inset 1px 1px 0 #FFFFFF;
+}
+@media (max-width: 760px) {
+  .service-showcase-card.is-featured,
+  .service-showcase-card.is-compact,
+  .discover-learn-card,
+  .discover-shop-card { box-shadow: 11px 11px 28px rgb(74 33 24 / 17%), -6px -6px 18px rgb(255 255 255 / 10%), inset 1px 1px 0 rgb(255 255 255 / 90%); }
+}
