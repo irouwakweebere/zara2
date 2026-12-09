@@ -775,7 +775,7 @@ html { scroll-padding-top: 108px; }
 .hero { height: 100vh; height: 100svh; min-height: 560px; display: block; overflow: hidden; padding: 0; background: #FFFFFF; }
 .hero-product-showcase { width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: #4A2118; isolation: isolate; }
 .hero-product-showcase::before { display: none; }
-.showcase-scene-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.showcase-scene-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #4A2118 url("/images/spotlight-stage-bg-new.jpg") center center / cover no-repeat; }
 .hero-product-showcase::after { position: absolute; inset: auto 0 0; z-index: 2; height: clamp(76px, 16svh, 180px); background: linear-gradient(180deg, rgb(183 65 14 / 0%) 0%, rgb(183 65 14 / 34%) 48%, #B7410E 100%); content: ""; pointer-events: none; }
 .showcase-scene-current, .showcase-scene-previous { object-fit: cover; object-position: center center; }
 .showcase-scene-current.is-entering { animation: showcase-scene-fade-in .72s ease both; }
@@ -807,17 +807,21 @@ html { scroll-padding-top: 108px; }
   .site-header { top: 12px; left: 4%; width: 92%; }
   .hero { min-height: 560px; grid-template-columns: none; padding: 0; }
   .hero-product-showcase { min-height: 560px; }
+  .showcase-scene-current, .showcase-scene-previous { transform: scale(.93); }
   .showcase-glass-note { width: min(285px, 45vw); }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 108px; }
-  .site-header { top: 10px; left: 4%; width: 92%; height: 58px; padding: 0 10px; }
+  .site-header { top: 10px; left: 4%; display: flex; justify-content: space-between; width: 92%; height: 58px; padding: 0 10px; }
   .brand-logo-link { left: 10px; transform: none; }
   .brand-logo-header { width: 73px; height: 48px; }
   .main-nav { top: 58px; height: 38px; gap: clamp(5px, 1.9vw, 9px); border: 1px solid rgb(74 33 24 / 12%); border-radius: 999px; background: rgb(255 255 255 / 97%); }
-  .main-nav a { font-size: clamp(7px, 2vw, 9px); white-space: nowrap; }
+  .site-header .main-nav { left: 0; right: 0; grid-column: auto; justify-self: stretch; justify-content: flex-start; width: 100%; box-sizing: border-box; padding: 0 8px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .site-header .main-nav::-webkit-scrollbar { display: none; }
+  .site-header .main-nav a { flex: 0 0 auto; font-size: clamp(8px, 2.4vw, 10px); white-space: nowrap; }
   .hero { height: 100vh; height: 100svh; min-height: 100svh; padding: 0; }
   .hero-product-showcase { min-height: 100svh; }
+  .showcase-scene-current, .showcase-scene-previous { transform: scale(.82); }
   .showcase-fixed-background { background-position: center center; }
   .showcase-brand-mark { top: max(120px, 15svh); left: clamp(36px, calc(50% - 178px), 105px); width: 126px; height: 90px; padding: 0; border: 0; border-radius: 0; background: transparent; }
   .showcase-3d-fallback { scale: .82; transform-origin: center bottom; }
