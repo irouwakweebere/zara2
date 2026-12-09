@@ -12,6 +12,26 @@ function config(): CmsUser | null {
   const secret = process.env.CMS_SESSION_SECRET;
   return email && password && password.length >= 12 && secret && secret.length >= 32 ? { email, password, secret } : null;
 }
+export function isSameOriginRequest(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  let originUrl: URL;
+  try { originUrl = new URL(origin); } catch { return false; }
+  if (originUrl.protocol !== "http:" && originUrl.protocol !== "https:") return false;
+
+  const requestUrl = new URL(request.url);
+  const hostHeaders = [request.headers.get("x-forwarded-host"), request.headers.get("host")];
+  const hosts = hostHeaders
+    .flatMap((value) => value?.split(",") ?? [])
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+  if (hosts.length === 0) hosts.push(requestUrl.host.toLowerCase());
+  if (!hosts.includes(originUrl.host.toLowerCase())) return false;
+
+  const forwardedProtocol = request.headers.get("x-forwarded-proto");
+  const protocol = (forwardedProtocol?.split(",")[0] ?? requestUrl.protocol.slice(0, -1)).trim().toLowerCase();
+  return originUrl.protocol === `${protocol}:` || request.headers.get("sec-fetch-site") === "same-origin";
+}
 function safeEqual(a: string, b: string) {
   return timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 }

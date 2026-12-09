@@ -841,6 +841,9 @@ html { scroll-padding-top: 108px; }
 @media (max-width: 360px) {
   .showcase-mobile-product, .showcase-scene-layer::after { left: 23%; }
 }
+@media (max-width: 480px) {
+  .showcase-brand-mark { top: max(160px, 19svh); }
+}
 @media (prefers-reduced-motion: reduce) {
   .showcase-glass-note, .showcase-dots button { transition: none; }
 }

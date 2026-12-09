@@ -1,9 +1,9 @@
-import { getCmsUser } from "@/lib/auth";
+import { getCmsUser, isSameOriginRequest } from "@/lib/auth";
 import { sendCmsEmail } from "@/lib/email";
 import { cmsSupabase } from "@/lib/supabase";
 
 export async function PATCH(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin) return Response.json({ error: "Request could not be verified." }, { status: 403 });
+  if (!isSameOriginRequest(request)) return Response.json({ error: "Request could not be verified." }, { status: 403 });
   if (!(await getCmsUser())) return Response.json({ error: "Sign in to the CMS first." }, { status: 401 });
   let body: unknown;
   try { body = await request.json(); } catch { return Response.json({ error: "Choose an application and review decision." }, { status: 400 }); }

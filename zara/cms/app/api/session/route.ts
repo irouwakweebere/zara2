@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { cmsCookie, cmsIsConfigured, createCmsToken, verifyCmsLogin } from "@/lib/auth";
+import { cmsCookie, cmsIsConfigured, createCmsToken, isSameOriginRequest, verifyCmsLogin } from "@/lib/auth";
 
 export async function POST(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "Request could not be verified." }, { status: 403 });
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Request could not be verified." }, { status: 403 });
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Enter your CMS email and password." }, { status: 400 }); }
   if (!body || typeof body !== "object" || !("email" in body) || typeof body.email !== "string" || !("password" in body) || typeof body.password !== "string") {
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "Request could not be verified." }, { status: 403 });
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Request could not be verified." }, { status: 403 });
   const response = NextResponse.json({ signedOut: true });
   response.cookies.set(cmsCookie.name, "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 0 });
   return response;
