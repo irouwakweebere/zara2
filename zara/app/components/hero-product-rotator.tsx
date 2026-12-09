@@ -9,6 +9,7 @@ type Slide = {
   name: string;
   description: string;
   image: string;
+  cutout: string;
   ratio: number;
   artHeight: number;
 };
@@ -23,6 +24,7 @@ const slides: Slide[] = [
     name: "Face Facts Hyaluronic Acid Serum",
     description: "A hydrating serum to layer into a simple daily routine.",
     image: "/images/product-scenes/product-1.jpg",
+    cutout: "/images/product-cutouts/product-1.png",
     ratio: 389 / 551,
     artHeight: 551,
   },
@@ -32,6 +34,7 @@ const slides: Slide[] = [
     name: "Aveeno Daily Moisturizing Lotion",
     description: "An everyday lotion for soft, comfortable-feeling skin.",
     image: "/images/product-scenes/product-2.jpg",
+    cutout: "/images/product-cutouts/product-2.png",
     ratio: 220 / 540,
     artHeight: 540,
   },
@@ -41,6 +44,7 @@ const slides: Slide[] = [
     name: "Vaseline Original Petroleum Jelly",
     description: "A classic multipurpose skin protectant for dry-feeling areas.",
     image: "/images/product-scenes/product-3.jpg",
+    cutout: "/images/product-cutouts/product-3.png",
     ratio: 369 / 427,
     artHeight: 427,
   },
@@ -50,6 +54,7 @@ const slides: Slide[] = [
     name: "NIVEA Creme",
     description: "A rich, classic cream for dry-feeling skin.",
     image: "/images/product-scenes/product-4.jpg",
+    cutout: "/images/product-cutouts/product-4.png",
     ratio: 310 / 342,
     artHeight: 342,
   },
@@ -59,6 +64,7 @@ const slides: Slide[] = [
     name: "sebamed Liquid Face & Body Wash",
     description: "A face and body wash for an uncomplicated cleansing step.",
     image: "/images/product-scenes/product-5.jpg",
+    cutout: "/images/product-cutouts/product-5.png",
     ratio: 290 / 470,
     artHeight: 470,
   },
@@ -68,6 +74,7 @@ const slides: Slide[] = [
     name: "Dr. Rashel Vitamin C Serum",
     description: "A vitamin C serum option for a considered routine.",
     image: "/images/product-scenes/product-6.jpg",
+    cutout: "/images/product-cutouts/product-6.png",
     ratio: 398 / 552,
     artHeight: 552,
   },
@@ -77,6 +84,7 @@ const slides: Slide[] = [
     name: "Eucerin Advanced Repair Lotion",
     description: "A moisturizing lotion for dry, rough-feeling skin.",
     image: "/images/product-scenes/product-7.jpg",
+    cutout: "/images/product-cutouts/product-7.png",
     ratio: 205 / 540,
     artHeight: 540,
   },
@@ -86,6 +94,7 @@ const slides: Slide[] = [
     name: "La Roche-Posay Lipikar AP+M Balm",
     description: "A rich balm made for very dry skin.",
     image: "/images/product-scenes/product-8.jpg",
+    cutout: "/images/product-cutouts/product-8.png",
     ratio: 177 / 540,
     artHeight: 540,
   },
@@ -95,6 +104,7 @@ const slides: Slide[] = [
     name: "CeraVe Foaming Facial Cleanser",
     description: "A foaming cleanser for a straightforward daily wash.",
     image: "/images/product-scenes/product-9.jpg",
+    cutout: "/images/product-cutouts/product-9.png",
     ratio: 257 / 550,
     artHeight: 550,
   },
@@ -178,6 +188,26 @@ export default function HeroProductRotator() {
           sizes="100vw"
           priority={activeIndex === 0}
           unoptimized
+        />
+        {previousIndex !== null && (
+          <Image
+            className="showcase-mobile-product is-leaving"
+            src={slides[previousIndex].cutout}
+            alt=""
+            width={Math.round(slides[previousIndex].ratio * 1000)}
+            height={1000}
+            unoptimized
+            aria-hidden="true"
+          />
+        )}
+        <Image
+          className={`showcase-mobile-product${previousIndex !== null ? " is-entering" : ""}`}
+          src={activeProduct.cutout}
+          alt=""
+          width={Math.round(activeProduct.ratio * 1000)}
+          height={1000}
+          unoptimized
+          aria-hidden="true"
         />
       </div>
       <div className="showcase-brand-lockup">
