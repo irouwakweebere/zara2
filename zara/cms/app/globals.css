@@ -29,3 +29,10 @@ button { cursor: pointer; }
 .reply-form button,
 .actions button,
 .login-card > button { padding: 12px 24px; }
+
+.password-field { position: relative; display: block; }
+.password-field input { padding-right: 54px; }
+.password-toggle { position: absolute; top: 50%; right: 6px; display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #765E54; transform: translateY(-50%); }
+.password-toggle:hover { background: #F7EEE9; color: var(--rust); }
+.password-toggle:focus-visible { outline: 2px solid var(--rust); outline-offset: 1px; }
+.password-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }

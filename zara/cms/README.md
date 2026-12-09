@@ -35,3 +35,7 @@ The workspace supports live consultation inbox and in-CMS replies, vendor approv
    - `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, and `EMAILJS_PRIVATE_KEY` if CMS email replies are needed.
 4. Keep `SUPABASE_SERVICE_ROLE_KEY` and `EMAILJS_PRIVATE_KEY` server-only: do not name them `NEXT_PUBLIC_*`. Do not put secret values in Git or chat.
 5. Deploy, then sign in and confirm the inbox, vendors, products, and assessments load. A migration-required message means the shared Supabase schema/migrations need to be applied; a setup-required message means the Supabase URL or server key is missing or invalid.
+
+The storefront and CMS are separate Vercel projects. If the CMS login says access is not configured, add `CMS_ADMIN_EMAIL`, `CMS_ADMIN_PASSWORD`, and `CMS_SESSION_SECRET` to the project serving the CMS login (not the storefront project), select **Production**, then redeploy that CMS project. The email and password must match the configured admin account; the password needs at least 12 characters and the session secret at least 32 random characters.
+
+Generate a session secret locally with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and paste it directly into Vercel's environment-variable form. Never commit or share the generated value.

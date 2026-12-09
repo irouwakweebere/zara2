@@ -526,3 +526,15 @@ button:not(.showcase-dots button):not(.dialog-close):not(.admin-drawer-close) { 
   .dialog-backdrop { padding: 0; }
   .consultation-dialog { width: 100%; min-height: 100svh; max-height: none; border-radius: 0; background-position: center 43%; }
 }
+
+@media (max-width: 640px) {
+  .site-header .main-nav { gap: clamp(4px, 1.5vw, 7px); }
+  .site-header .main-nav a { font-size: 10px; }
+}
+
+@media (max-width: 360px) {
+  .site-header .main-nav { height: auto; min-height: 38px; max-height: 68px; flex-wrap: wrap; align-content: center; justify-content: center; gap: 3px 6px; padding: 4px 8px; overflow-x: hidden; }
+  .site-header .main-nav a { display: inline-flex; min-height: 25px; align-items: center; padding: 5px 6px; line-height: 1; }
+  .site-header .main-nav a.active,
+  .site-header .main-nav a.active:hover { padding: 5px 9px; }
+}

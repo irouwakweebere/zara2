@@ -776,6 +776,7 @@ html { scroll-padding-top: 108px; }
 .hero-product-showcase { width: 100%; height: 100%; min-height: 560px; overflow: hidden; background: #4A2118; isolation: isolate; }
 .hero-product-showcase::before { display: none; }
 .showcase-scene-layer { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #4A2118 url("/images/spotlight-stage-bg-new.jpg") center center / cover no-repeat; }
+.showcase-scene-layer::after { display: none; }
 .hero-product-showcase::after { position: absolute; inset: auto 0 0; z-index: 2; height: clamp(76px, 16svh, 180px); background: linear-gradient(180deg, rgb(183 65 14 / 0%) 0%, rgb(183 65 14 / 34%) 48%, #B7410E 100%); content: ""; pointer-events: none; }
 .showcase-scene-current, .showcase-scene-previous { object-fit: cover; object-position: center center; }
 .showcase-scene-current.is-entering { animation: showcase-scene-fade-in .72s ease both; }
@@ -823,18 +824,22 @@ html { scroll-padding-top: 108px; }
   .hero { height: 100vh; height: 100svh; min-height: 100svh; padding: 0; }
   .hero-product-showcase { min-height: 100svh; }
   .showcase-scene-current, .showcase-scene-previous { display: none; }
-  .showcase-mobile-product { position: absolute; bottom: 33svh; left: 50%; z-index: 4; display: block; width: auto; height: min(44svh, 360px); max-width: 68vw; object-fit: contain; object-position: center bottom; transform: translateX(-50%); filter: drop-shadow(0 14px 18px rgb(74 33 24 / 38%)); }
+  .showcase-scene-layer::after { position: absolute; bottom: 23svh; left: 28%; z-index: 3; display: block; width: min(38vw, 180px); height: 14px; border-radius: 50%; background: radial-gradient(ellipse, rgb(43 22 17 / 55%) 0%, rgb(43 22 17 / 30%) 48%, transparent 76%); content: ""; filter: blur(4px); transform: translateX(-50%); }
+  .showcase-mobile-product { position: absolute; bottom: 23svh; left: 28%; z-index: 4; display: block; width: auto; height: min(44svh, 360px); max-width: 40vw; object-fit: contain; object-position: center bottom; transform: translateX(-50%); filter: drop-shadow(0 4px 3px rgb(44 24 16 / 58%)) drop-shadow(0 14px 18px rgb(74 33 24 / 25%)); }
   .showcase-mobile-product.is-entering { animation: showcase-scene-fade-in .72s ease both; }
   .showcase-mobile-product.is-leaving { animation: showcase-scene-fade-out .72s ease both; }
   .showcase-fixed-background { background-position: center center; }
-  .showcase-brand-mark { top: max(120px, 15svh); left: clamp(36px, calc(50% - 178px), 105px); width: 126px; height: 90px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .showcase-brand-mark { top: max(120px, 15svh); left: clamp(36px, calc(50% - 178px), 105px); width: 126px; height: 90px; padding: 0; border: 0; border-radius: 0; background: transparent; transform: none; }
   .showcase-3d-fallback { scale: .82; transform-origin: center bottom; }
-  .showcase-glass-note { right: 14px; bottom: 9%; width: min(265px, calc(100% - 28px)); padding: 13px 14px 12px; }
+  .showcase-glass-note { right: 12px; width: min(230px, max(140px, 48vw)); padding: 13px 14px 12px; }
   .showcase-glass-note > strong { font-size: 19px; }
   .showcase-rotation-controls { bottom: 19px; left: 16px; }
   .hero-intro { padding: 58px 22px 64px; }
   .hero-intro .hero-copy h1 { font-size: clamp(44px, 11vw, 58px); }
   .hero-intro .hero-proof { margin-top: 25px; }
+}
+@media (max-width: 360px) {
+  .showcase-mobile-product, .showcase-scene-layer::after { left: 23%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .showcase-glass-note, .showcase-dots button { transition: none; }
