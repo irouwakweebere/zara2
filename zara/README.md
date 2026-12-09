@@ -18,9 +18,10 @@ Payments are intentionally not implemented: the README and code describe checkou
 
 Use **Node.js 22 or newer** (the Supabase client dependency requires it). `.nvmrc` is set to 22.
 
+Create `.env.local` locally and add the settings described under Configuration. Keep it private; do not commit it.
+
 ```bash
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 

@@ -4,9 +4,11 @@ Standalone private Next.js CMS workspace. It shares the production Supabase proj
 
 ## Local preview
 
+Create `cms/.env.local` with the settings listed under Required setup. From the repository root, run:
+
 ```bash
-cp .env.example .env.local
-npm install
+cd cms
+npm ci
 npm run dev
 ```
 
@@ -25,7 +27,7 @@ The workspace supports live consultation inbox and in-CMS replies, vendor approv
 ## Vercel deployment
 
 1. Before deploying, apply the migrations in `../supabase/migrations/` to the same Supabase project, in order: the initial schema, then `20261205153912_cms_inbox_and_skin_assessments.sql`. Verify the target project before applying them.
-2. Import the repository into Vercel and set **Root Directory** to `zara/cms` (or `cms` if `zara` is the repository root).
+2. Import the repository into Vercel and set **Root Directory** to `zara/cms`.
 3. In **Project Settings → Environment Variables**, add these for **Production**:
    - `SUPABASE_URL` — the project URL from Supabase project settings.
    - `SUPABASE_SERVICE_ROLE_KEY` — the server-only service-role/secret key for that same project.
