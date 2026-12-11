@@ -28,7 +28,7 @@ export default function CmsWorkspace(initial: Props) {
       if (!response.ok) { setNotice(result.error ?? "Could not save the review decision."); return; }
       if (endpoint === "/api/vendors") setVendors((all) => all.map((item) => item.id === id ? { ...item, status } : item));
       else setProducts((all) => all.map((item) => item.id === id ? { ...item, review_status: status } : item));
-      setNotice(result.emailSent === false ? "Decision saved. EmailJS notification was not sent; contact the vendor directly." : `Decision saved: ${status}.`);
+      setNotice(result.emailSent === false ? "Decision saved, but the email was not sent. Check the CMS email settings and contact the vendor directly." : `Decision saved: ${status}.`);
     } catch { setNotice("Could not reach the CMS. Please try again."); }
   }
 

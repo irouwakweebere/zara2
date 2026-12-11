@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       message,
     });
   } catch {
-    return Response.json({ error: "The reply email could not be sent. Check EmailJS server credentials and template settings." }, { status: 502 });
+    return Response.json({ error: "The reply email could not be sent. Check the CMS SMTP or EmailJS server settings." }, { status: 502 });
   }
   const { error: saveError } = await supabase.from("consultation_replies").insert({ consultation_id: consultation.id, admin_email: admin.email, message, delivery_status: "sent" });
   await supabase.from("consultation_requests").update({ status: "replied", updated_at: new Date().toISOString() }).eq("id", consultation.id);
